@@ -86,19 +86,18 @@ export function Services({ menu }: { menu: ServicesMenu }) {
   return (
     <section id="services" className="scroll-mt-24 py-section">
       <div className="container-site">
-        <header>
-          <div className="hairline flex items-end justify-end pt-6">
-            <p className="hidden text-sm text-ink-mute sm:block">transparent pricing, no surprises</p>
-          </div>
-          <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
-            Every service,
-            <br />
-            <span className="italic text-gradient">priced honestly.</span>
+        <header className="hairline flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pt-2">
+          <h2 className="font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
+            Every service, <span className="italic text-gradient">priced honestly.</span>
           </h2>
+          <p className="inline-flex items-center gap-2 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
+            <span aria-hidden className="h-1 w-1 rounded-full bg-brand-500" />
+            transparent pricing, no surprises
+          </p>
         </header>
 
         {/* Category tabs */}
-        <div className="mt-10 flex justify-center md:justify-start">
+        <div className="mt-10 flex justify-center">
           <div
             role="tablist"
             aria-label="Service categories"
@@ -139,7 +138,7 @@ export function Services({ menu }: { menu: ServicesMenu }) {
         </div>
 
         {menu.priceNote ? (
-          <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-ink-mute">{menu.priceNote}</p>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-ink-mute">{menu.priceNote}</p>
         ) : null}
       </div>
     </section>

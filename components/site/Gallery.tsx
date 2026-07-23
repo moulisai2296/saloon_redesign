@@ -49,13 +49,14 @@ export function Gallery() {
   return (
     <section id="gallery" className="scroll-mt-24 py-section">
       <div className="container-site">
-        <header>
-          <div className="hairline flex items-end justify-end pt-6">
-            <p className="hidden text-sm text-ink-mute sm:block">our space · our work · our vibe</p>
-          </div>
-          <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
+        <header className="hairline flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pt-2">
+          <h2 className="font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
             Step <span className="italic text-gradient">inside.</span>
           </h2>
+          <p className="inline-flex items-center gap-2 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
+            <span aria-hidden className="h-1 w-1 rounded-full bg-brand-500" />
+            our space · our work · our vibe
+          </p>
         </header>
 
         <Reveal

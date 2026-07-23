@@ -41,14 +41,16 @@ export function WhyUs() {
       </span>
 
       <div className="container-site relative">
-        <div className="hairline-dark flex items-end justify-end pt-6">
-          <p className="hidden text-sm text-cream/50 sm:block">premium service, neighbourhood warmth</p>
-        </div>
-
-        <h2 className="mt-8 max-w-2xl font-serif text-4xl font-bold leading-[1.02] text-cream sm:text-6xl">
-          Care you can
-          <span className="italic text-gradient"> feel.</span>
-        </h2>
+        <header className="hairline-dark flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pt-2">
+          <h2 className="max-w-2xl font-serif text-4xl font-bold leading-[1.02] text-cream sm:text-6xl">
+            Care you can
+            <span className="italic text-gradient"> feel.</span>
+          </h2>
+          <p className="inline-flex items-center gap-2 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-300">
+            <span aria-hidden className="h-1 w-1 rounded-full bg-brand-300" />
+            premium service, neighbourhood warmth
+          </p>
+        </header>
 
         <Reveal variant="group" className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {POINTS.map(({ Icon, title, body }, i) => (

@@ -6,13 +6,14 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-24 py-section">
       <div className="container-site">
-        <header>
-          <div className="hairline flex items-end justify-end pt-6">
-            <p className="hidden text-sm text-ink-mute sm:block">walk in, or message ahead</p>
-          </div>
-          <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
+        <header className="hairline flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pt-2">
+          <h2 className="font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
             Your chair is <span className="italic text-gradient">ready.</span>
           </h2>
+          <p className="inline-flex items-center gap-2 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
+            <span aria-hidden className="h-1 w-1 rounded-full bg-brand-500" />
+            walk in, or message ahead
+          </p>
         </header>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">

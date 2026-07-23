@@ -53,7 +53,7 @@ const config: Config = {
         sans: ["var(--font-inter)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       },
       spacing: {
-        section: "clamp(2.5rem, 5vw, 4rem)",
+        section: "clamp(1.75rem, 3.5vw, 3rem)",
       },
       borderRadius: {
         sm: "8px",
