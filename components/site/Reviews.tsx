@@ -38,7 +38,7 @@ const REVIEWS = [
 
 export function Reviews() {
   return (
-    <section id="reviews" className="scroll-mt-24 py-section">
+    <section id="reviews" className="scroll-mt-16 md:scroll-mt-20 py-section">
       <div className="container-site">
         <header className="hairline flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pt-2">
           <h2 className="font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">

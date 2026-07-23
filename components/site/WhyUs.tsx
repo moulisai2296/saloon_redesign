@@ -27,7 +27,7 @@ const POINTS = [
 
 export function WhyUs() {
   return (
-    <section id="why-us" className="grain relative scroll-mt-24 overflow-hidden bg-charcoal py-section text-cream">
+    <section id="why-us" className="grain relative scroll-mt-16 md:scroll-mt-20 overflow-hidden bg-charcoal py-section text-cream">
       {/* warm glow + giant backdrop word */}
       <div
         className="pointer-events-none absolute inset-0 opacity-70"
