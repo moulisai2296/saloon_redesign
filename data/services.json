@@ -1,0 +1,316 @@
+{
+  "currency": "₹",
+  "priceNote": "Prices may vary by hair length, product choice and add-ons. Government service taxes applicable.",
+  "categories": [
+    {
+      "id": "men",
+      "label": "Men",
+      "subcategories": [
+        {
+          "id": "men-haircuts",
+          "label": "Haircuts & Grooming",
+          "items": [
+            { "name": "Regular Haircut", "price": "150", "note": "" },
+            { "name": "Creative Cut", "price": "300", "note": "" },
+            { "name": "Kids' Cut", "price": "100", "note": "below 10 yrs" },
+            { "name": "Beard Trim", "price": "100", "note": "" },
+            { "name": "Shave", "price": "100", "note": "" },
+            { "name": "Beard Design", "price": "200", "note": "" },
+            { "name": "Hair Wash", "price": "100", "note": "" }
+          ]
+        },
+        {
+          "id": "men-colour",
+          "label": "Hair Colour",
+          "items": [
+            { "name": "Global Colour", "price": "800", "note": "" },
+            { "name": "Cap Highlights", "price": "1500", "note": "" },
+            { "name": "Creative Colours", "price": "1800", "note": "" },
+            { "name": "One Streak", "price": "150", "note": "" },
+            { "name": "Beard Colour", "price": "300", "note": "" }
+          ]
+        },
+        {
+          "id": "men-keratin",
+          "label": "Keratin & Smoothening",
+          "items": [
+            { "name": "Keratin", "price": "2000 onwards", "note": "" },
+            { "name": "Straightening", "price": "1500 onwards", "note": "" },
+            { "name": "Smoothening", "price": "1500 onwards", "note": "" }
+          ]
+        },
+        {
+          "id": "men-spa-loreal",
+          "label": "Hair Spa — L'Oréal",
+          "items": [
+            { "name": "Deep Nourishing Treatment", "price": "800", "note": "" },
+            { "name": "Frizz Control Treatment", "price": "900", "note": "" },
+            { "name": "Anti-Dandruff", "price": "1100", "note": "" },
+            { "name": "Anti Hair-Fall Treatment", "price": "1500", "note": "" }
+          ]
+        },
+        {
+          "id": "men-spa-wella",
+          "label": "Hair Spa — Wella SP",
+          "items": [
+            { "name": "Keratin Protect Treatment", "price": "1000", "note": "" },
+            { "name": "Express Alchemy Treatment", "price": "1200", "note": "" },
+            { "name": "Intense Alchemy Treatment", "price": "1500", "note": "" },
+            { "name": "Anti-Dandruff Treatment", "price": "1500", "note": "" },
+            { "name": "Anti Hair-Fall Treatment", "price": "1500", "note": "" }
+          ]
+        },
+        {
+          "id": "men-packages",
+          "label": "Grooming Packages",
+          "items": [
+            { "name": "Prince Package", "price": "3500", "note": "Facial, hair spa, bleach, mani-pedi, haircut & shave" },
+            { "name": "Groom Package", "price": "5000", "note": "Premium facial, luxury mani-pedi, haircut, beard design & de-tan" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "women",
+      "label": "Women",
+      "subcategories": [
+        {
+          "id": "women-haircuts",
+          "label": "Haircuts",
+          "items": [
+            { "name": "Straight Cut", "price": "300", "note": "" },
+            { "name": "U Cut", "price": "300", "note": "" },
+            { "name": "Layer Cut", "price": "600", "note": "" },
+            { "name": "Creative Cut", "price": "800", "note": "" },
+            { "name": "Fringe Cut", "price": "100", "note": "" },
+            { "name": "Hair Trim", "price": "400", "note": "" },
+            { "name": "Kids' Cut", "price": "150", "note": "below 10 yrs" }
+          ]
+        },
+        {
+          "id": "women-styling",
+          "label": "Hair Styling",
+          "items": [
+            { "name": "Wash & Blast Dry", "price": "300", "note": "" },
+            { "name": "In-Curl / Out-Curl", "price": "500", "note": "" },
+            { "name": "Straight Blow Dry", "price": "400", "note": "" }
+          ]
+        },
+        {
+          "id": "women-ironing",
+          "label": "Ironing (Temporary Straightening)",
+          "items": [
+            { "name": "Shoulder Length", "price": "500", "note": "" },
+            { "name": "Below Shoulder Length", "price": "700", "note": "" },
+            { "name": "Extra Long Length", "price": "1000", "note": "" }
+          ]
+        },
+        {
+          "id": "women-tonging",
+          "label": "Tonging (Curls)",
+          "items": [
+            { "name": "Shoulder Length", "price": "700", "note": "" },
+            { "name": "Below Shoulder Length", "price": "900", "note": "" },
+            { "name": "Extra Long Length", "price": "1200", "note": "" }
+          ]
+        },
+        {
+          "id": "women-colour",
+          "label": "Hair Colouring & Highlights",
+          "items": [
+            { "name": "Root Touch-Up", "price": "1000", "note": "" },
+            { "name": "Global Hair Colour", "price": "2000 onwards", "note": "" },
+            { "name": "Crown Highlights", "price": "2000 onwards", "note": "" },
+            { "name": "Half-Head Highlights", "price": "2500 onwards", "note": "" },
+            { "name": "Full-Head Highlights", "price": "4000 onwards", "note": "" },
+            { "name": "Single Streaks", "price": "300 onwards", "note": "" }
+          ]
+        },
+        {
+          "id": "women-smoothening",
+          "label": "Smoothening / Rebonding / Straightening",
+          "items": [
+            { "name": "Fringe", "price": "500", "note": "" },
+            { "name": "Crown Area", "price": "2500", "note": "" },
+            { "name": "Shoulder Length", "price": "5000 onwards", "note": "" },
+            { "name": "Below Shoulder Length", "price": "6000 onwards", "note": "" },
+            { "name": "Long Length", "price": "7500 onwards", "note": "" }
+          ]
+        },
+        {
+          "id": "women-keratin",
+          "label": "Keratin Treatment",
+          "items": [
+            { "name": "Fringe", "price": "2500", "note": "" },
+            { "name": "Crown Area", "price": "3500", "note": "" },
+            { "name": "Shoulder Length", "price": "6000 onwards", "note": "" },
+            { "name": "Below Shoulder Length", "price": "7000 onwards", "note": "" },
+            { "name": "Long Length", "price": "8000 onwards", "note": "" }
+          ]
+        },
+        {
+          "id": "women-spa-loreal",
+          "label": "Hair Spa — L'Oréal",
+          "items": [
+            { "name": "Deep Nourishing Treatment", "price": "1900", "note": "" },
+            { "name": "Frizz Control Treatment", "price": "1900", "note": "" },
+            { "name": "Anti-Dandruff", "price": "2000", "note": "" },
+            { "name": "Anti Hair-Fall Treatment", "price": "2000", "note": "" }
+          ]
+        },
+        {
+          "id": "women-spa-wella",
+          "label": "Hair Spa — Wella SP",
+          "items": [
+            { "name": "Keratin Protect Treatment", "price": "1900", "note": "" },
+            { "name": "Express Alchemy Treatment", "price": "1900", "note": "" },
+            { "name": "Intense Alchemy Treatment", "price": "2150", "note": "" },
+            { "name": "Anti-Dandruff Treatment", "price": "2500", "note": "" },
+            { "name": "Anti Hair-Fall Treatment", "price": "2500", "note": "" }
+          ]
+        },
+        {
+          "id": "women-bridal-makeup",
+          "label": "Bridal & Party Makeup",
+          "items": [
+            { "name": "Eye Makeup", "price": "600", "note": "" },
+            { "name": "Simple Makeup", "price": "2500", "note": "" },
+            { "name": "Simple Hairdo", "price": "1500", "note": "" },
+            { "name": "Advanced Hairdo", "price": "2200", "note": "" },
+            { "name": "Saree Draping", "price": "400", "note": "" },
+            { "name": "Bridesmaid Hair & Makeup", "price": "5000", "note": "" },
+            { "name": "Elegant Bride", "price": "5000", "note": "Hair, makeup & saree draping" },
+            { "name": "High-Definition Bridal", "price": "10000", "note": "Hair, makeup & saree draping" },
+            { "name": "Air-Brush Bridal", "price": "13000", "note": "Hair, makeup & saree draping" },
+            { "name": "Outdoor Makeup", "price": "1000", "note": "add-on" },
+            { "name": "Out-Station Makeup", "price": "3500", "note": "add-on" }
+          ]
+        },
+        {
+          "id": "women-packages",
+          "label": "Bridal Package",
+          "items": [
+            { "name": "Princess Package", "price": "4500", "note": "Facial, layer cut, hair spa, bleach, threading, waxing & mani-pedi" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beauty",
+      "label": "Beauty & Skin",
+      "subcategories": [
+        {
+          "id": "beauty-combos",
+          "label": "Combo Offers",
+          "items": [
+            { "name": "Combo 1", "price": "649", "note": "Cleanup + Face De-Tan + Eyebrows" },
+            { "name": "Combo 2", "price": "999", "note": "Haircut + Hair Spa or Root Touch-Up" },
+            { "name": "Combo 3", "price": "1499", "note": "Layer Cut + Root Touch-Up + Cleanup" },
+            { "name": "Combo 4", "price": "1999", "note": "Skin Brightening Facial + Half-Leg & Underarm Waxing + Luxury Pedicure" },
+            { "name": "Combo 5", "price": "3999", "note": "Skin Smoothening Facial + L'Oréal Anti Hair-Fall Treatment + Face De-Tan" }
+          ]
+        },
+        {
+          "id": "beauty-facials",
+          "label": "Facials",
+          "items": [
+            { "name": "Basic Clean-Up", "price": "500", "note": "" },
+            { "name": "Fruit Facial", "price": "800", "note": "" },
+            { "name": "Gold Facial", "price": "1300", "note": "" },
+            { "name": "Diamond Facial", "price": "1500", "note": "" },
+            { "name": "Advance Tan Removal", "price": "1500", "note": "" },
+            { "name": "Fair Bloom Facial", "price": "1700", "note": "" },
+            { "name": "Skin Brightening", "price": "1800", "note": "" },
+            { "name": "Skin Lightning Advance", "price": "2300", "note": "Luxury facial" },
+            { "name": "O3 Facial", "price": "2700", "note": "Luxury facial" },
+            { "name": "Skin Smoothening", "price": "3000", "note": "Luxury facial" },
+            { "name": "Bridal Facial", "price": "3500", "note": "Luxury facial" },
+            { "name": "Hydra Facial", "price": "3800", "note": "Luxury facial" }
+          ]
+        },
+        {
+          "id": "beauty-bleach",
+          "label": "Bleach",
+          "items": [
+            { "name": "Upper Lip", "price": "60", "note": "" },
+            { "name": "Face", "price": "300", "note": "" },
+            { "name": "Neck", "price": "250", "note": "" },
+            { "name": "Feet", "price": "250", "note": "" },
+            { "name": "Under Arms", "price": "100", "note": "" },
+            { "name": "Half Arms", "price": "350", "note": "" },
+            { "name": "Full Arms", "price": "600", "note": "" },
+            { "name": "Half Leg", "price": "400", "note": "" },
+            { "name": "Full Leg", "price": "700", "note": "" },
+            { "name": "Full Body", "price": "1500", "note": "" }
+          ]
+        },
+        {
+          "id": "beauty-detan",
+          "label": "De-Tan",
+          "items": [
+            { "name": "Face", "price": "350", "note": "" },
+            { "name": "Neck", "price": "250", "note": "" },
+            { "name": "Feet", "price": "380", "note": "" },
+            { "name": "Half Arms", "price": "500", "note": "" },
+            { "name": "Full Arms", "price": "700", "note": "" },
+            { "name": "Half Legs", "price": "600", "note": "" },
+            { "name": "Full Legs", "price": "800", "note": "" },
+            { "name": "Full Body", "price": "2000", "note": "" }
+          ]
+        },
+        {
+          "id": "beauty-waxing",
+          "label": "Waxing",
+          "items": [
+            { "name": "Upper Lip", "price": "40", "note": "Premium ₹60" },
+            { "name": "Chin", "price": "40", "note": "Premium ₹60" },
+            { "name": "Sides", "price": "50", "note": "Premium ₹150" },
+            { "name": "Forehead", "price": "70", "note": "Premium ₹120" },
+            { "name": "Full Face", "price": "200", "note": "Premium ₹350" },
+            { "name": "Full Arms", "price": "300", "note": "Premium ₹450" },
+            { "name": "Half Arms", "price": "200", "note": "Premium ₹300" },
+            { "name": "Under Arms", "price": "100", "note": "Premium ₹150" },
+            { "name": "Full Legs", "price": "400", "note": "Premium ₹600" },
+            { "name": "Half Legs", "price": "300", "note": "Premium ₹450" },
+            { "name": "Stomach", "price": "200", "note": "Premium ₹350" },
+            { "name": "Back", "price": "500", "note": "Premium ₹700" },
+            { "name": "Full Body", "price": "1500", "note": "Premium ₹2500" },
+            { "name": "Full Front", "price": "250", "note": "Premium ₹350" }
+          ]
+        },
+        {
+          "id": "beauty-threading",
+          "label": "Threading",
+          "items": [
+            { "name": "Eyebrows", "price": "35", "note": "" },
+            { "name": "Upper Lip", "price": "30", "note": "" },
+            { "name": "Chin", "price": "30", "note": "" },
+            { "name": "Forehead", "price": "35", "note": "" },
+            { "name": "Sides", "price": "40", "note": "" },
+            { "name": "Full Face", "price": "180", "note": "" }
+          ]
+        },
+        {
+          "id": "beauty-handfeet",
+          "label": "Hand & Feet Care",
+          "items": [
+            { "name": "Regular Pedicure", "price": "500", "note": "" },
+            { "name": "Regular Manicure", "price": "400", "note": "" },
+            { "name": "Paraffin Pedicure", "price": "600", "note": "" },
+            { "name": "Paraffin Manicure", "price": "500", "note": "" },
+            { "name": "Deluxe Manicure", "price": "500", "note": "Luxury" },
+            { "name": "Deluxe Pedicure", "price": "650", "note": "Luxury" },
+            { "name": "Spa Pedicure", "price": "800", "note": "Luxury" },
+            { "name": "Spa Manicure", "price": "600", "note": "Luxury" },
+            { "name": "Ice-Cream Pedicure", "price": "1000", "note": "Luxury" },
+            { "name": "Ice-Cream Manicure", "price": "700", "note": "Luxury" },
+            { "name": "Nail Cut & File", "price": "100", "note": "" },
+            { "name": "Polish", "price": "50", "note": "" },
+            { "name": "Nail Art", "price": "200", "note": "" },
+            { "name": "French Polish", "price": "300", "note": "" }
+          ]
+        }
+      ]
+    }
+  ]
+}

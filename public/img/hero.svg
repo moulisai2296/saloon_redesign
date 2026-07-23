@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="b1" cx="75%" cy="20%" r="55%">
+      <stop offset="0" stop-color="#FB7449" stop-opacity="0.85"/><stop offset="1" stop-color="#FB7449" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b2" cx="15%" cy="85%" r="60%">
+      <stop offset="0" stop-color="#B7300E" stop-opacity="0.7"/><stop offset="1" stop-color="#B7300E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b3" cx="60%" cy="65%" r="45%">
+      <stop offset="0" stop-color="#FB7449" stop-opacity="0.35"/><stop offset="1" stop-color="#FB7449" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer><feComposite operator="over" in2="SourceGraphic"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#241A15"/>
+  <rect width="1920" height="1080" fill="url(#b1)"/>
+  <rect width="1920" height="1080" fill="url(#b2)"/>
+  <rect width="1920" height="1080" fill="url(#b3)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.5" fill="#241A15"/>
+  <rect x="24" y="24" width="1872" height="1032" fill="none" stroke="#FFF9F5" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="40" y="1034" font-family="Georgia, serif" font-style="italic" font-size="74" fill="#FFF9F5" fill-opacity="0.92">Fusion — Unisex Style Salon</text>
+  <text x="1880" y="66" text-anchor="end" font-family="Georgia, serif" font-size="64" fill="#FFF9F5" fill-opacity="0.5">00</text>
+</svg>

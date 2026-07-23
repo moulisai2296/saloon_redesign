@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Design tokens as CSS variables (mirror tailwind.config.ts) ---- */
+:root {
+  --color-cream: #fff9f5;
+  --color-surface: #ffffff;
+  --color-muted: #fbeee7;
+  --color-ink: #231a15;
+  --color-ink-soft: #6b574c;
+  --color-charcoal: #1a1310;
+  --color-brand-400: #fb7449;
+  --color-brand-500: #f0521f;
+  --color-brand-600: #dc3f12;
+  --color-brand-700: #b7300e;
+  --color-border: #f0e1d8;
+  --color-whatsapp: #25d366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: theme("fontFamily.sans");
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: theme("fontFamily.serif");
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-brand-500);
+    color: #fff;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: rgba(240, 82, 31, 0.15);
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: theme("maxWidth.content");
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-brand-600);
+  }
+
+  /* Gradient text for headline accents */
+  .text-gradient {
+    background: theme("backgroundImage.grad-brand");
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 50px; /* touch target >= 44px */
+    padding: 0.8rem 1.6rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 220ms theme("transitionTimingFunction.premium"),
+      box-shadow 220ms ease, background-color 220ms ease, color 220ms ease, filter 220ms ease;
+    text-align: center;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+
+  /* Sheen sweep on hover */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 620ms ease;
+  }
+  .btn:hover::after { transform: translateX(120%); }
+
+  .btn-brand {
+    background-image: theme("backgroundImage.grad-brand");
+    background-size: 160% 160%;
+    color: #fff;
+    box-shadow: theme("boxShadow.brand-sm");
+  }
+  .btn-brand:hover { box-shadow: theme("boxShadow.brand"); }
+
+  .btn-whatsapp {
+    background-color: var(--color-whatsapp);
+    color: #06381a;
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3);
+  }
+  .btn-whatsapp:hover { filter: brightness(1.05); box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4); }
+
+  .btn-dark {
+    background-color: var(--color-charcoal);
+    color: var(--color-cream);
+  }
+  .btn-dark:hover { box-shadow: theme("boxShadow.lg"); }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-border);
+  }
+  .btn-outline:hover { border-color: var(--color-brand-500); color: var(--color-brand-600); }
+
+  .btn-ghost-light {
+    background-color: rgba(255, 249, 245, 0.1);
+    color: var(--color-cream);
+    border: 1.5px solid rgba(255, 249, 245, 0.3);
+  }
+  .btn-ghost-light:hover { background-color: rgba(255, 249, 245, 0.18); border-color: rgba(255,249,245,0.55); }
+
+  /* Card hover lift */
+  .card-lift {
+    transition: transform 300ms theme("transitionTimingFunction.premium"),
+      box-shadow 300ms ease, border-color 300ms ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: theme("boxShadow.lg");
+  }
+}
+
+@layer utilities {
+  /* Scroll-reveal (JS adds .is-visible). Optional stagger via --i on children. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s theme("transitionTimingFunction.premium"),
+      transform 0.7s theme("transitionTimingFunction.premium");
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Staggered children: parent gets .reveal-group.is-visible, children use --i index */
+  .reveal-group > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s theme("transitionTimingFunction.premium"),
+      transform 0.6s theme("transitionTimingFunction.premium");
+    transition-delay: calc(var(--i, 0) * 90ms);
+    will-change: opacity, transform;
+  }
+  .reveal-group.is-visible > * { opacity: 1; transform: none; }
+
+  .leader {
+    flex: 1 1 auto;
+    margin: 0 0.6rem;
+    border-bottom: 1px dotted var(--color-border);
+    transform: translateY(-0.28rem);
+    min-width: 1rem;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  /* Film-grain overlay — apply to a relative container */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 180px 180px;
+  }
+
+  /* Outlined (hollow) display type — editorial backdrop words */
+  .text-outline-light {
+    -webkit-text-stroke: 1px rgba(255, 249, 245, 0.16);
+    color: transparent;
+  }
+  .text-outline-dark {
+    -webkit-text-stroke: 1px rgba(35, 26, 21, 0.14);
+    color: transparent;
+  }
+  .text-outline-brand {
+    -webkit-text-stroke: 1.5px rgba(240, 82, 31, 0.35);
+    color: transparent;
+  }
+
+  /* Fine hairline rules */
+  .hairline { border-top: 1px solid var(--color-border); }
+  .hairline-dark { border-top: 1px solid rgba(255, 249, 245, 0.12); }
+
+  /* Editorial section index number, e.g. (01) */
+  .sec-index {
+    font-family: theme("fontFamily.sans");
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--color-brand-600);
+  }
+}
+
+/* Respect reduced-motion: kill all motion, freeze animated backgrounds/chair */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .reveal-group > * { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none !important; }
+}
