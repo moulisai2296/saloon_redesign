@@ -53,7 +53,7 @@ const config: Config = {
         sans: ["var(--font-inter)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       },
       spacing: {
-        section: "clamp(3.5rem, 7vw, 5.5rem)",
+        section: "clamp(2.5rem, 5vw, 4rem)",
       },
       borderRadius: {
         sm: "8px",
@@ -102,10 +102,6 @@ const config: Config = {
           "0%": { transform: "translateX(-120%)" },
           "100%": { transform: "translateX(120%)" },
         },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
         "pulse-ring": {
           "0%": { transform: "scale(0.9)", opacity: "0.5" },
           "70%,100%": { transform: "scale(1.6)", opacity: "0" },
@@ -119,7 +115,6 @@ const config: Config = {
         "float-slow": "float-slow 9s ease-in-out infinite",
         "gradient-shift": "gradient-shift 8s ease infinite",
         "ken-burns": "ken-burns 18s ease-out forwards",
-        marquee: "marquee 30s linear infinite",
         "pulse-ring": "pulse-ring 2.4s cubic-bezier(0.66,0,0,1) infinite",
         "spin-slow": "spin-slow 22s linear infinite",
       },

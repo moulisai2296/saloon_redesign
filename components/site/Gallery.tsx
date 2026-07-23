@@ -5,16 +5,16 @@ import Image from "next/image";
 import { Reveal } from "@/components/site/Reveal";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "@/components/site/Icons";
 
-// Placeholder art in /public/img — swap for real photos (same filenames/dimensions). See README-IMAGES.md.
+// Real photos sourced from the salon's Google Business profile (owner-uploaded).
 const PHOTOS = [
-  { src: "/img/gallery-1.svg", alt: "Modern styling stations at Fusion Salon" },
-  { src: "/img/gallery-2.svg", alt: "Men's haircut and beard grooming" },
-  { src: "/img/gallery-3.svg", alt: "Women's hair colouring and highlights" },
-  { src: "/img/gallery-4.svg", alt: "Bridal makeup and hairstyling" },
-  { src: "/img/gallery-5.svg", alt: "Relaxing hair spa treatment" },
-  { src: "/img/gallery-6.svg", alt: "Keratin and smoothening service" },
-  { src: "/img/gallery-7.svg", alt: "Manicure and pedicure lounge" },
-  { src: "/img/gallery-8.svg", alt: "Facial and skin care room" },
+  { src: "/img/gallery-1.jpg", alt: "Styling stations at Fusion Unisex Style Salon" },
+  { src: "/img/gallery-2.jpg", alt: "Sleek blowout hair styling result" },
+  { src: "/img/gallery-3.jpg", alt: "Voluminous layered hair styling, side profile" },
+  { src: "/img/gallery-4.jpg", alt: "Bouncy curled blowout, back view" },
+  { src: "/img/gallery-5.jpg", alt: "Copper balayage colour with spiral curls" },
+  { src: "/img/gallery-6.jpg", alt: "Sleek straight hair finish" },
+  { src: "/img/gallery-7.jpg", alt: "Facial and skin care treatment room" },
+  { src: "/img/gallery-8.jpg", alt: "Soft curls styling, back view" },
 ];
 
 export function Gallery() {
@@ -50,8 +50,7 @@ export function Gallery() {
     <section id="gallery" className="scroll-mt-24 py-section">
       <div className="container-site">
         <header>
-          <div className="hairline flex items-end justify-between pt-6">
-            <p className="sec-index">( 03 ) — THE STUDIO</p>
+          <div className="hairline flex items-end justify-end pt-6">
             <p className="hidden text-sm text-ink-mute sm:block">our space · our work · our vibe</p>
           </div>
           <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
@@ -78,8 +77,6 @@ export function Gallery() {
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                // SVG placeholders bypass the optimizer (it rejects SVG); remove `unoptimized` when real photos land.
-                unoptimized={p.src.endsWith(".svg")}
                 className="object-cover transition-transform duration-700 ease-premium group-hover:scale-110"
               />
               <span
@@ -130,7 +127,6 @@ export function Gallery() {
               alt={PHOTOS[index].alt}
               fill
               sizes="100vw"
-              unoptimized={PHOTOS[index].src.endsWith(".svg")}
               className="object-contain"
             />
           </div>

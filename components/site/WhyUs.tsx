@@ -41,10 +41,7 @@ export function WhyUs() {
       </span>
 
       <div className="container-site relative">
-        <div className="hairline-dark flex items-end justify-between pt-6">
-          <p className="sec-index" style={{ color: "#FF9E7A" }}>
-            ( 04 ) — WHY FUSION
-          </p>
+        <div className="hairline-dark flex items-end justify-end pt-6">
           <p className="hidden text-sm text-cream/50 sm:block">premium service, neighbourhood warmth</p>
         </div>
 

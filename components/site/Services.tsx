@@ -4,66 +4,90 @@ import { useState } from "react";
 import type { ServicesMenu, ServiceSubcategory } from "@/types/services";
 import { ServiceRow } from "@/components/site/ServiceRow";
 import { ChevronDownIcon } from "@/components/site/Icons";
+import { startingPrice, formatPrice } from "@/lib/services";
 
 function Subcategory({
   sub,
   currency,
-  defaultOpen,
+  isOpen,
+  onToggle,
 }: {
   sub: ServiceSubcategory;
   currency: string;
-  defaultOpen: boolean;
+  isOpen: boolean;
+  onToggle: () => void;
 }) {
-  const [openMobile, setOpenMobile] = useState(defaultOpen);
+  const from = startingPrice(sub);
 
   return (
-    <div className="card-lift overflow-hidden rounded-lg border border-border bg-surface shadow-sm">
+    <div
+      className={`overflow-hidden rounded-xl border bg-surface shadow-sm transition-all duration-300 ${
+        isOpen ? "border-brand-300 shadow-brand-sm" : "border-border hover:border-brand-200 hover:shadow-md"
+      }`}
+    >
       <button
         type="button"
-        onClick={() => setOpenMobile((v) => !v)}
-        aria-expanded={openMobile}
-        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left md:pointer-events-none md:cursor-default"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
       >
-        <h3 className="flex items-center gap-2.5 font-serif text-lg font-semibold text-ink md:text-xl">
-          <span className="inline-block h-5 w-1.5 rounded-full bg-grad-brand" />
-          {sub.label}
-        </h3>
+        <span className="flex min-w-0 items-center gap-3">
+          <span
+            className={`inline-block h-5 w-1.5 shrink-0 rounded-full transition-colors duration-300 ${
+              isOpen ? "bg-grad-brand" : "bg-border"
+            }`}
+          />
+          <span className="min-w-0">
+            <h3 className="truncate font-serif text-lg font-semibold text-ink md:text-xl">{sub.label}</h3>
+            <span className="text-xs text-ink-mute">
+              {sub.items.length} {sub.items.length === 1 ? "service" : "services"}
+              {from !== null ? ` · from ${formatPrice(currency, String(from))}` : ""}
+            </span>
+          </span>
+        </span>
         <ChevronDownIcon
           width={20}
           height={20}
-          className={`shrink-0 text-brand-600 transition-transform duration-200 md:hidden ${
-            openMobile ? "rotate-180" : ""
-          }`}
+          className={`shrink-0 text-brand-600 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 
-      <ul className={`${openMobile ? "block" : "hidden"} px-5 pb-3 pt-0 md:block`}>
-        {sub.items.length === 0 ? (
-          <li className="py-3 text-sm text-ink-mute">Coming soon — ask us on WhatsApp.</li>
-        ) : (
-          sub.items.map((item, i) => (
-            <li key={i} className={i > 0 ? "border-t border-border/60" : "border-t border-border/60 md:border-t-0"}>
-              <ul>
-                <ServiceRow item={item} currency={currency} />
-              </ul>
-            </li>
-          ))
-        )}
-      </ul>
+      <div className={`grid transition-[grid-template-rows] duration-300 ease-premium ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden">
+          <ul className="border-t border-border/60 px-5 pb-2 pt-1">
+            {sub.items.length === 0 ? (
+              <li className="py-3 text-sm text-ink-mute">Coming soon — ask us on WhatsApp.</li>
+            ) : (
+              sub.items.map((item, i) => (
+                <li key={i} className={i > 0 ? "border-t border-border/60" : ""}>
+                  <ul>
+                    <ServiceRow item={item} currency={currency} />
+                  </ul>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }
 
 export function Services({ menu }: { menu: ServicesMenu }) {
   const [active, setActive] = useState(menu.categories[0]?.id ?? "");
+  const [openSub, setOpenSub] = useState<string | null>(null);
   const activeCat = menu.categories.find((c) => c.id === active) ?? menu.categories[0];
+
+  function selectCategory(id: string) {
+    setActive(id);
+    setOpenSub(null);
+  }
 
   return (
     <section id="services" className="scroll-mt-24 py-section">
       <div className="container-site">
         <header>
-          <div className="hairline flex items-end justify-between pt-6">
-            <p className="sec-index">( 02 ) — SERVICES &amp; PRICES</p>
+          <div className="hairline flex items-end justify-end pt-6">
             <p className="hidden text-sm text-ink-mute sm:block">transparent pricing, no surprises</p>
           </div>
           <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
@@ -87,7 +111,7 @@ export function Services({ menu }: { menu: ServicesMenu }) {
                   key={cat.id}
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => setActive(cat.id)}
+                  onClick={() => selectCategory(cat.id)}
                   className={`min-h-[46px] rounded-full px-5 py-2 text-sm font-semibold transition-all duration-300 sm:px-8 sm:text-base ${
                     selected
                       ? "bg-grad-brand text-white shadow-brand-sm"
@@ -101,13 +125,16 @@ export function Services({ menu }: { menu: ServicesMenu }) {
           </div>
         </div>
 
-        {/* Active category — key forces a soft fade/stagger on tab change */}
-        {/* CSS-columns masonry: cards pack to their natural height (no hollow stretched cards) */}
-        <div key={activeCat?.id} className="mt-9 animate-fade-in gap-4 md:columns-2">
+        {/* Subcategories — a single-open accordion. Tap a service group to reveal its prices. */}
+        <div key={activeCat?.id} className="mx-auto mt-9 max-w-3xl animate-fade-in space-y-3">
           {activeCat?.subcategories.map((sub) => (
-            <div key={sub.id} className="mb-4 break-inside-avoid">
-              <Subcategory sub={sub} currency={menu.currency} defaultOpen={sub.items.length <= 6} />
-            </div>
+            <Subcategory
+              key={sub.id}
+              sub={sub}
+              currency={menu.currency}
+              isOpen={openSub === sub.id}
+              onToggle={() => setOpenSub((cur) => (cur === sub.id ? null : sub.id))}
+            />
           ))}
         </div>
 

@@ -2,37 +2,37 @@ import { Reveal } from "@/components/site/Reveal";
 import { Star, ArrowUpRightIcon } from "@/components/site/Icons";
 import { business } from "@/lib/business";
 
-// TODO-REVIEW: replace these placeholders with real Google reviews (name + text).
+// Real 5-star Google reviews, sourced from the salon's Google Business profile.
 const REVIEWS = [
   {
-    name: "TODO-REVIEW",
-    initial: "A",
-    text: "TODO-REVIEW: paste a real 5-star Google review here (haircut / grooming experience).",
-  },
-  {
-    name: "TODO-REVIEW",
-    initial: "P",
-    text: "TODO-REVIEW: paste a real Google review here (colour / highlights experience).",
-  },
-  {
-    name: "TODO-REVIEW",
+    name: "SivaPrakash",
     initial: "S",
-    text: "TODO-REVIEW: paste a real Google review here (bridal makeup experience).",
+    text: "I had the best haircut from Nazim! He really understood my style and gave me exactly the look I wanted — the attention to detail and finishing was just perfect. I left feeling so confident and refreshed.",
   },
   {
-    name: "TODO-REVIEW",
+    name: "siva ranjini sivagunan",
+    initial: "S",
+    text: "Hair colouring done was so amazing, so much satisfaction in the output. I went late in the evening and they didn't hesitate — stayed extra time even after hours. Their dedication is appreciable.",
+  },
+  {
+    name: "Rosy Gnanaprakasam",
     initial: "R",
-    text: "TODO-REVIEW: paste a real Google review here (hair spa / keratin experience).",
+    text: "My first visit for a hairstyle and facial, and it was really amazing. Ali did my hairstyle and Khusbu did my facial — they're both doing a very good job.",
   },
   {
-    name: "TODO-REVIEW",
-    initial: "K",
-    text: "TODO-REVIEW: paste a real Google review here (facial / skin care experience).",
+    name: "Indhu R",
+    initial: "I",
+    text: "The salon does a great job making women beautiful. The stylists are really friendly and the service is excellent. I did my keratin smoothening here — one happy customer!",
   },
   {
-    name: "TODO-REVIEW",
-    initial: "M",
-    text: "TODO-REVIEW: paste a real Google review here (kids' haircut / family visit experience).",
+    name: "Amrutha Davis",
+    initial: "A",
+    text: "Had a great experience at the salon! Neeta akka was incredibly friendly and made me feel so comfortable — professional, attentive, and really knew what she was doing. Highly recommend!",
+  },
+  {
+    name: "Parimala Parimala",
+    initial: "P",
+    text: "I got a layer cut and Bindu did an amazing job. She was so friendly, and I'm really happy with my haircut. Bindu ma'am is so sweet — thank you so much!",
   },
 ];
 
@@ -41,8 +41,7 @@ export function Reviews() {
     <section id="reviews" className="scroll-mt-24 py-section">
       <div className="container-site">
         <header>
-          <div className="hairline flex items-end justify-between pt-6">
-            <p className="sec-index">( 05 ) — LOVED LOCALLY</p>
+          <div className="hairline flex items-end justify-end pt-6">
             <p className="hidden text-sm text-ink-mute sm:block">real words, real people, OMR</p>
           </div>
           <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">

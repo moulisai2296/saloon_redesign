@@ -194,13 +194,6 @@
     min-width: 1rem;
   }
 
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 32s linear infinite;
-  }
-  .marquee-track:hover { animation-play-state: paused; }
-
   /* Film-grain overlay — apply to a relative container */
   .grain::after {
     content: "";
@@ -229,15 +222,6 @@
   /* Fine hairline rules */
   .hairline { border-top: 1px solid var(--color-border); }
   .hairline-dark { border-top: 1px solid rgba(255, 249, 245, 0.12); }
-
-  /* Editorial section index number, e.g. (01) */
-  .sec-index {
-    font-family: theme("fontFamily.sans");
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    color: var(--color-brand-600);
-  }
 }
 
 /* Respect reduced-motion: kill all motion, freeze animated backgrounds/chair */
@@ -250,5 +234,4 @@
     scroll-behavior: auto !important;
   }
   .reveal, .reveal-group > * { opacity: 1 !important; transform: none !important; }
-  .marquee-track { animation: none !important; }
 }

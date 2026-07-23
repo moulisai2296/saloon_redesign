@@ -1,5 +1,5 @@
 import servicesData from "@/data/services.json";
-import type { ServicesMenu, ServiceCategory, ServiceItem } from "@/types/services";
+import type { ServicesMenu, ServiceCategory, ServiceItem, ServiceSubcategory } from "@/types/services";
 
 /**
  * Validates the menu shape and returns typed data.
@@ -65,4 +65,16 @@ export function formatPrice(currency: string, price: string): string {
   // "2000", "2000 onwards", "5000–7000" → prefix symbol; anything already symbolic is left alone.
   if (/^\d/.test(trimmed)) return `${currency}${trimmed}`;
   return trimmed;
+}
+
+/** Cheapest leading number across a subcategory's items, for a collapsed-row "from ₹X" hint. Null if none parse (e.g. "TODO"). */
+export function startingPrice(sub: ServiceSubcategory): number | null {
+  let min: number | null = null;
+  for (const item of sub.items) {
+    const match = item.price.match(/\d[\d,]*/);
+    if (!match) continue;
+    const value = Number(match[0].replace(/,/g, ""));
+    if (Number.isFinite(value) && (min === null || value < min)) min = value;
+  }
+  return min;
 }

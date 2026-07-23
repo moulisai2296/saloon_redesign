@@ -7,8 +7,7 @@ export function Contact() {
     <section id="contact" className="scroll-mt-24 py-section">
       <div className="container-site">
         <header>
-          <div className="hairline flex items-end justify-between pt-6">
-            <p className="sec-index">( 06 ) — VISIT US</p>
+          <div className="hairline flex items-end justify-end pt-6">
             <p className="hidden text-sm text-ink-mute sm:block">walk in, or message ahead</p>
           </div>
           <h2 className="mt-8 font-serif text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
