@@ -100,17 +100,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={business.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackCta("whatsapp_click", "hero")}
-            className="btn btn-whatsapp hidden !min-h-[42px] !py-2 !px-4 text-sm sm:inline-flex"
-          >
-            <WhatsAppIcon width={18} height={18} />
-            <span>Book</span>
-          </a>
-
           {/* Mobile menu toggle */}
           <button
             type="button"
