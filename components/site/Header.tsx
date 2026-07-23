@@ -52,6 +52,20 @@ export function Header() {
   // Over the dark hero (not scrolled) → light text; scrolled onto cream → dark text.
   const solid = scrolled || open;
 
+  // Mobile nav: close the menu first, then scroll — otherwise the browser computes the
+  // scroll target against the still-open (much taller) menu and lands short once it collapses.
+  function mobileNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    e.preventDefault();
+    setOpen(false);
+    const id = href.slice(1);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        history.pushState(null, "", href);
+      });
+    });
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
@@ -126,7 +140,7 @@ export function Header() {
               <li key={n.href}>
                 <a
                   href={n.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => mobileNavClick(e, n.href)}
                   className="block border-b border-border/60 py-3.5 text-base font-medium text-ink"
                 >
                   {n.label}
